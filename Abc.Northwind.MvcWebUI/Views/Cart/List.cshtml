@@ -1,0 +1,74 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model Abc.Northwind.MvcWebUI.Models.CartSummaryViewModel
+@{
+    ViewBag.Title = "title";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<h2>Your Cart</h2>
+<table class="table">
+    <tr>
+        <td>Product Name</td>
+        <td>Unit Price</td>
+        <td>Units in Stock</td>
+        <td>Quantity</td>
+        <td></td>
+    </tr>
+    @foreach (var item in Model.Cart.CartLines)
+    {
+        <tr>
+            <td>@item.product.ProductName</td>
+            <td>@item.product.UnitPrice</td>
+            <td>@item.product.UnitsInStock</td>
+            <td>@item.Quantity</td>
+            <td class="text-right">
+                <a class="btn btn-xs btn-danger" asp-controller="Cart" asp-action="Remove" asp-route-productID="@item.product.ProductID">
+                    <span class="glyphicon glyphicon-remove"></span> remove from cart
+                </a>
+            </td>
+        </tr>
+    }
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td> <h3>Total</h3></td>
+        <td class="text-right"> <h3> <strong>@Model.Cart.Total</strong></h3></td>
+    </tr>
+
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-xs btn-defoult">
+                <span class="glyphicon glyphicon-shopping-cart"></span> continue Shopping
+            </a>
+        </td>
+        <td class="text-right">
+            <a asp-controller="Cart" asp-action="Complete" class="btn btn-xs btn-success">
+                <span class="glyphicon glyphicon-shopping-play"></span> GO To Checkout
+            </a>
+        </td>
+    </tr>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

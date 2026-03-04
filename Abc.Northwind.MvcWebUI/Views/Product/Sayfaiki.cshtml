@@ -1,0 +1,40 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model Abc.Northwind.MvcWebUI.Models.ProductListViewModel
+@{
+
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+<div>
+    <input type="text" value="ahmet" placeholder="İsminizi girin" />
+
+    <input type="number" placeholder="şifrenizi girin" />
+</div>
+<div>
+    <table>
+        <tr>
+
+            <td>test Name</td>
+            <td>tset Price</td>
+            <td>test In Stock</td>
+
+        </tr>
+        @foreach (var Product in Model.Products)
+        {
+            <tr>
+                <td>q  @Product.ProductName</td>
+                <td>q @Product.UnitPrice.</td>
+                <td>q @Product.UnitsInStock</td>
+            </tr>
+        }
+
+
+
+    </table>
+</div>
+
+
